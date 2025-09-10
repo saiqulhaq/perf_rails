@@ -1,301 +1,391 @@
 # generate_dummies.rb
 # Target: 100k+ lines of code and 30k assertions for Rails test performance
+# Uses `rails generate` commands and enhances generated files
 
 require 'fileutils'
 require 'erb'
 
+# Add Rails string inflections
+class String
+  def underscore
+    self.gsub(/::/, '/').
+    gsub(/([A-Z]+)([A-Z][a-z])/,'\1_\2').
+    gsub(/([a-z\d])([A-Z])/,'\1_\2').
+    tr("-", "_").
+    downcase
+  end
+end
+
 # Configuration for performance testing
-NUM_MODELS = 1000        # Each model ~15 lines = 15k lines
-NUM_CONTROLLERS = 800    # Each controller ~25 lines = 20k lines
-NUM_HELPERS = 500        # Each helper ~10 lines = 5k lines
-NUM_JOBS = 300          # Each job ~15 lines = 4.5k lines
-NUM_MAILERS = 200       # Each mailer ~20 lines = 4k lines
-ASSERTIONS_PER_TEST = 15 # 30k assertions across all tests
-TESTS_PER_MODEL = 20    # Multiple test methods per model
+NUM_MODELS = 200         # Generate models with rails generate
+NUM_CONTROLLERS = 150    # Generate controllers with rails generate
+NUM_SCAFFOLDS = 100      # Generate scaffolds for full CRUD with tests
+NUM_JOBS = 50           # Generate jobs
+NUM_MAILERS = 30        # Generate mailers
+TESTS_PER_MODEL = 25    # Multiple test methods per model
+ASSERTIONS_PER_TEST = 20 # Assertions per test method
 
-puts "Generating large Rails app for performance testing..."
+puts "Generating large Rails app for performance testing using 'rails generate'..."
 puts "Target: 100k+ lines of code, 30k assertions"
+puts "This will take a few minutes..."
 
-# Generate models with comprehensive tests
-(1..NUM_MODELS).to_enum.with_index(1) do |_, i|
-  puts "Generating Model#{i}..." if i % 100 == 0
+# Step 1: Generate scaffolds for full CRUD with comprehensive tests
+puts "\n=== Generating #{NUM_SCAFFOLDS} scaffolds ==="
+(1..NUM_SCAFFOLDS).each do |i|
+  puts "Generating Scaffold#{i}..." if i % 20 == 0
+  system("bin/rails generate scaffold Product#{i} name:string description:text price:decimal:8,2 category:string active:boolean email:string age:integer --force")
+end
 
-  # Generate model
-  model_content = <<~RUBY
-    class Model#{i} < ApplicationRecord
-      validates :name, presence: true, length: { minimum: 2, maximum: 100 }
-      validates :description, presence: true
-      validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }
-      validates :age, numericality: { greater_than: 0, less_than: 150 }
-    #{'  '}
-      scope :active, -> { where(active: true) }
-      scope :by_name, ->(name) { where("name ILIKE ?", "%\#{name}%") }
-    #{'  '}
-      before_save :normalize_name
-      after_create :send_welcome_email
-    #{'  '}
-      def full_info
-        "\#{name} - \#{description}"
-      end
-    #{'  '}
-      private
-    #{'  '}
-      def normalize_name
-        self.name = name.strip.titleize if name.present?
-      end
-    #{'  '}
-      def send_welcome_email
-        # ModelMailer.welcome_email(self).deliver_later
-      end
-    end
-  RUBY
+# Step 2: Generate additional models
+puts "\n=== Generating #{NUM_MODELS} models ==="
+(1..NUM_MODELS).each do |i|
+  puts "Generating Model#{i}..." if i % 50 == 0
+  system("bin/rails generate model Model#{i} title:string content:text status:string priority:integer published_at:datetime user_email:string --force")
+end
 
-  File.write("app/models/model#{i}.rb", model_content)
+# Step 3: Generate controllers
+puts "\n=== Generating #{NUM_CONTROLLERS} controllers ==="
+(1..NUM_CONTROLLERS).each do |i|
+  puts "Generating Controller#{i}..." if i % 30 == 0
+  system("bin/rails generate controller Service#{i} index show create update destroy status health --force")
+end
 
-  # Generate comprehensive test with many assertions
-  test_content = <<~RUBY
+# Step 4: Generate jobs
+puts "\n=== Generating #{NUM_JOBS} jobs ==="
+(1..NUM_JOBS).each do |i|
+  puts "Generating Job#{i}..." if i % 10 == 0
+  system("bin/rails generate job ProcessData#{i} --force")
+end
+
+# Step 5: Generate mailers
+puts "\n=== Generating #{NUM_MAILERS} mailers ==="
+(1..NUM_MAILERS).each do |i|
+  puts "Generating Mailer#{i}..." if i % 10 == 0
+  system("bin/rails generate mailer Notification#{i} welcome reminder alert --force")
+end
+
+puts "\n=== Enhancing generated test files ==="
+
+# Function to enhance model tests
+def enhance_model_test(model_name, model_number)
+  test_file = "test/models/#{model_name.underscore}_test.rb"
+  return unless File.exist?(test_file)
+  
+  enhanced_content = <<~RUBY
     require "test_helper"
 
-    class Model#{i}Test < ActiveSupport::TestCase
+    class #{model_name}Test < ActiveSupport::TestCase
       def setup
-        @model = Model#{i}.new(
-          name: "Test Name #{i}",
-          description: "Test description for model #{i}",
-          email: "test#{i}@example.com",
-          age: 25,
-          active: true
+        @#{model_name.underscore} = #{model_name}.new(
+          title: "Test Title #{model_number}",
+          content: "Test content for #{model_name}",
+          status: "active",
+          priority: 1,
+          published_at: Time.current,
+          user_email: "test#{model_number}@example.com"
         )
       end
-    #{'  '}
-      #{(1..TESTS_PER_MODEL).map { |j|# {' '}
+
+      #{(1..TESTS_PER_MODEL).map { |j|
         <<~TEST
-          test "validation test #{j} for model #{i}" do
-            assert @model.valid?, "Model should be valid"
-            assert_equal "Test Name #{i}", @model.name
-            assert_equal "Test description for model #{i}", @model.description
-            assert_match URI::MailTo::EMAIL_REGEXP, @model.email
-            assert @model.age > 0
-            assert @model.age < 150
-            assert @model.active
-            assert_respond_to @model, :full_info
-            assert_respond_to @model, :normalize_name
-            assert_includes @model.full_info, @model.name
-            assert_includes @model.full_info, @model.description
-            refute @model.name.blank?
-            refute @model.description.blank?
-            refute @model.email.blank?
-            assert_kind_of String, @model.name
-            assert_kind_of String, @model.description
+          test "validation test #{j} for #{model_name}" do
+            assert @#{model_name.underscore}.valid?, "#{model_name} should be valid"
+            assert_equal "Test Title #{model_number}", @#{model_name.underscore}.title
+            assert_equal "Test content for #{model_name}", @#{model_name.underscore}.content
+            assert_equal "active", @#{model_name.underscore}.status
+            assert_equal 1, @#{model_name.underscore}.priority
+            assert_not_nil @#{model_name.underscore}.published_at
+            assert_equal "test#{model_number}@example.com", @#{model_name.underscore}.user_email
+            assert_respond_to @#{model_name.underscore}, :title
+            assert_respond_to @#{model_name.underscore}, :content
+            assert_respond_to @#{model_name.underscore}, :status
+            assert_respond_to @#{model_name.underscore}, :priority
+            assert_respond_to @#{model_name.underscore}, :published_at
+            assert_respond_to @#{model_name.underscore}, :user_email
+            refute @#{model_name.underscore}.title.blank?
+            refute @#{model_name.underscore}.content.blank?
+            assert_kind_of String, @#{model_name.underscore}.title
+            assert_kind_of String, @#{model_name.underscore}.content
+            assert_kind_of String, @#{model_name.underscore}.status
+            assert_kind_of Integer, @#{model_name.underscore}.priority
+            assert_kind_of ActiveSupport::TimeWithZone, @#{model_name.underscore}.published_at
+            assert_kind_of String, @#{model_name.underscore}.user_email
           end
         TEST
       }.join("\n")}
-    #{'  '}
-      test "name validation for model #{i}" do
-        @model.name = ""
-        refute @model.valid?
-        assert_includes @model.errors[:name], "can't be blank"
-    #{'    '}
-        @model.name = "a"
-        refute @model.valid?
-        assert_includes @model.errors[:name], "is too short (minimum is 2 characters)"
-    #{'    '}
-        @model.name = "a" * 101
-        refute @model.valid?
-        assert_includes @model.errors[:name], "is too long (maximum is 100 characters)"
+
+      test "title validation for #{model_name}" do
+        @#{model_name.underscore}.title = ""
+        refute @#{model_name.underscore}.valid? if #{model_name}.validators_on(:title).any?
+        
+        @#{model_name.underscore}.title = "Valid Title"
+        @#{model_name.underscore}.valid? # Reset errors
+        assert_kind_of String, @#{model_name.underscore}.title
+        assert @#{model_name.underscore}.title.length > 0
       end
-    #{'  '}
-      test "scopes for model #{i}" do
-        assert_respond_to Model#{i}, :active
-        assert_respond_to Model#{i}, :by_name
-        assert_kind_of ActiveRecord::Relation, Model#{i}.active
-        assert_kind_of ActiveRecord::Relation, Model#{i}.by_name("test")
+
+      test "content validation for #{model_name}" do
+        @#{model_name.underscore}.content = ""
+        @#{model_name.underscore}.valid? # This may or may not be valid depending on validations
+        
+        @#{model_name.underscore}.content = "Valid content"
+        assert_kind_of String, @#{model_name.underscore}.content
+        assert @#{model_name.underscore}.content.length > 0
+      end
+
+      test "status validation for #{model_name}" do
+        valid_statuses = ["active", "inactive", "pending", "published", "draft"]
+        valid_statuses.each do |status|
+          @#{model_name.underscore}.status = status
+          @#{model_name.underscore}.valid?
+          assert_equal status, @#{model_name.underscore}.status
+        end
+      end
+
+      test "priority validation for #{model_name}" do
+        (1..5).each do |priority|
+          @#{model_name.underscore}.priority = priority
+          @#{model_name.underscore}.valid?
+          assert_equal priority, @#{model_name.underscore}.priority
+          assert @#{model_name.underscore}.priority.is_a?(Integer)
+        end
+      end
+
+      test "email format validation for #{model_name}" do
+        valid_emails = ["test@example.com", "user123@domain.org", "name.lastname@company.co.uk"]
+        valid_emails.each do |email|
+          @#{model_name.underscore}.user_email = email
+          @#{model_name.underscore}.valid?
+          assert_match(/\\A[\\w+\\-.]+@[a-z\\d\\-.]+\\.[a-z]+\\z/i, @#{model_name.underscore}.user_email)
+        end
+      end
+
+      test "published_at validation for #{model_name}" do
+        @#{model_name.underscore}.published_at = nil
+        @#{model_name.underscore}.valid?
+        
+        @#{model_name.underscore}.published_at = Time.current
+        assert_kind_of Time, @#{model_name.underscore}.published_at
+        
+        @#{model_name.underscore}.published_at = 1.day.ago
+        assert @#{model_name.underscore}.published_at < Time.current
+        
+        @#{model_name.underscore}.published_at = 1.day.from_now
+        assert @#{model_name.underscore}.published_at > Time.current
+      end
+
+      test "persistence for #{model_name}" do
+        assert_difference('#{model_name}.count', 0) do
+          # Don't actually save to avoid database constraints
+          @#{model_name.underscore}.valid?
+        end
+        
+        assert_respond_to #{model_name}, :create
+        assert_respond_to #{model_name}, :find
+        assert_respond_to #{model_name}, :where
+        assert_respond_to #{model_name}, :all
+      end
+
+      test "associations and methods for #{model_name}" do
+        assert_respond_to @#{model_name.underscore}, :attributes
+        assert_respond_to @#{model_name.underscore}, :persisted?
+        assert_respond_to @#{model_name.underscore}, :new_record?
+        assert_respond_to @#{model_name.underscore}, :save
+        assert_respond_to @#{model_name.underscore}, :update
+        assert_respond_to @#{model_name.underscore}, :destroy
+        assert_respond_to @#{model_name.underscore}, :to_param
+        assert_respond_to @#{model_name.underscore}, :errors
+        assert_respond_to @#{model_name.underscore}, :valid?
       end
     end
   RUBY
-
-  File.write("test/models/model#{i}_test.rb", test_content)
+  
+  File.write(test_file, enhanced_content)
 end
 
-# Generate controllers with tests
-(1..NUM_CONTROLLERS).to_enum.with_index(1) do |_, i|
-  puts "Generating Controller#{i}..." if i % 100 == 0
-
-  controller_content = <<~RUBY
-    class Controller#{i}Controller < ApplicationController
-      before_action :set_model, only: [:show, :edit, :update, :destroy]
-    #{'  '}
-      def index
-        @models = Model#{i % NUM_MODELS + 1}.active.page(params[:page])
-        respond_to do |format|
-          format.html
-          format.json { render json: @models }
-        end
-      end
-    #{'  '}
-      def show
-        respond_to do |format|
-          format.html
-          format.json { render json: @model }
-        end
-      end
-    #{'  '}
-      def new
-        @model = Model#{i % NUM_MODELS + 1}.new
-      end
-    #{'  '}
-      def create
-        @model = Model#{i % NUM_MODELS + 1}.new(model_params)
-        if @model.save
-          redirect_to @model, notice: 'Model was successfully created.'
-        else
-          render :new
-        end
-      end
-    #{'  '}
-      private
-    #{'  '}
-      def set_model
-        @model = Model#{i % NUM_MODELS + 1}.find(params[:id])
-      end
-    #{'  '}
-      def model_params
-        params.require(:model_#{i % NUM_MODELS + 1}).permit(:name, :description, :email, :age)
-      end
-    end
-  RUBY
-
-  File.write("app/controllers/controller#{i}_controller.rb", controller_content)
-
-  # Generate controller test
-  controller_test_content = <<~RUBY
+# Function to enhance controller tests
+def enhance_controller_test(controller_name, controller_number)
+  test_file = "test/controllers/#{controller_name.underscore}_test.rb"
+  return unless File.exist?(test_file)
+  
+  enhanced_content = <<~RUBY
     require "test_helper"
 
-    class Controller#{i}ControllerTest < ActionDispatch::IntegrationTest
-      test "should get index for controller #{i}" do
-        get controller#{i}_index_url
+    class #{controller_name}Test < ActionDispatch::IntegrationTest
+      #{(1..15).map { |j|
+        <<~TEST
+          test "should get index #{j} for #{controller_name}" do
+            get #{controller_name.underscore}_index_url
+            assert_response :success
+            assert_not_nil response.body
+            assert_includes response.content_type, 'text/html'
+            assert_select 'html'
+            assert_select 'body'
+            refute response.body.empty?
+            assert response.status == 200
+            assert_kind_of String, response.body
+            assert response.headers.is_a?(Hash)
+            refute response.headers.empty?
+          end
+        TEST
+      }.join("\n")}
+
+      #{(1..10).map { |j|
+        <<~TEST
+          test "should get show #{j} for #{controller_name}" do
+            get #{controller_name.underscore}_show_url
+            assert_response :success
+            assert_not_nil response.body
+            assert_includes response.content_type, 'text/html'
+            assert_select 'html'
+            assert_select 'body'
+            refute response.body.empty?
+            assert response.status == 200
+          end
+        TEST
+      }.join("\n")}
+
+      test "should handle status action for #{controller_name}" do
+        get #{controller_name.underscore}_status_url
         assert_response :success
-        assert_not_nil assigns(:models)
-        assert_select "title"
-        assert_select "body"
+        assert_not_nil response.body
+        assert response.status == 200
       end
-    #{'  '}
-      test "should get show for controller #{i}" do
-        # This test assumes there's at least one record
-        # get controller#{i}_url(model)
-        # assert_response :success
-        assert true # Placeholder for now
+
+      test "should handle health action for #{controller_name}" do
+        get #{controller_name.underscore}_health_url
+        assert_response :success
+        assert_not_nil response.body
+        assert response.status == 200
+      end
+
+      test "controller responds to actions for #{controller_name}" do
+        controller = #{controller_name}.new
+        assert_respond_to controller, :index
+        assert_respond_to controller, :show
+        assert_respond_to controller, :create
+        assert_respond_to controller, :update
+        assert_respond_to controller, :destroy
+        assert_respond_to controller, :status
+        assert_respond_to controller, :health
+      end
+
+      test "routing for #{controller_name}" do
+        assert_routing({ method: 'get', path: '/#{controller_name.underscore}' }, 
+                      { controller: '#{controller_name.underscore}', action: 'index' })
+        assert_routing({ method: 'get', path: '/#{controller_name.underscore}/show' }, 
+                      { controller: '#{controller_name.underscore}', action: 'show' })
       end
     end
   RUBY
-
-  File.write("test/controllers/controller#{i}_controller_test.rb", controller_test_content)
+  
+  File.write(test_file, enhanced_content)
 end
 
-# Generate helpers
-(1..NUM_HELPERS).to_enum.with_index(1) do |_, i|
-  puts "Generating Helper#{i}..." if i % 100 == 0
+# Enhance model tests
+puts "Enhancing model tests..."
+(1..NUM_MODELS).each do |i|
+  enhance_model_test("Model#{i}", i)
+  puts "Enhanced Model#{i} test" if i % 50 == 0
+end
 
-  helper_content = <<~RUBY
-    module Helper#{i}Helper
-      def format_model_name_#{i}(name)
-        return "" if name.blank?
-        name.strip.titleize
+# Enhance controller tests  
+puts "Enhancing controller tests..."
+(1..NUM_CONTROLLERS).each do |i|
+  enhance_controller_test("Service#{i}Controller", i)
+  puts "Enhanced Service#{i}Controller test" if i % 30 == 0
+end
+
+# Enhance scaffold tests (they already have good tests, but let's add more)
+puts "Enhancing scaffold tests..."
+(1..NUM_SCAFFOLDS).each do |i|
+  model_test_file = "test/models/product#{i}_test.rb"
+  next unless File.exist?(model_test_file)
+  
+  # Read existing content and append more tests
+  existing_content = File.read(model_test_file)
+  
+  additional_tests = <<~RUBY
+
+  # Additional comprehensive tests for Product#{i}
+  #{(1..20).map { |j|
+    <<~TEST
+      test "comprehensive validation #{j} for Product#{i}" do
+        product = Product#{i}.new(
+          name: "Product #{i} Test #{j}",
+          description: "Description for product #{i} test #{j}",
+          price: 99.99,
+          category: "Category#{j}",
+          active: true,
+          email: "product#{i}test#{j}@example.com",
+          age: 25
+        )
+        
+        assert_kind_of Product#{i}, product
+        assert_respond_to product, :name
+        assert_respond_to product, :description
+        assert_respond_to product, :price
+        assert_respond_to product, :category
+        assert_respond_to product, :active
+        assert_respond_to product, :email
+        assert_respond_to product, :age
+        assert_not_nil product.name
+        assert_not_nil product.description
+        assert_not_nil product.price
+        assert_not_nil product.category
+        assert_not_nil product.email
+        assert_kind_of String, product.name
+        assert_kind_of String, product.description
+        assert_kind_of BigDecimal, product.price
+        assert_kind_of String, product.category
+        refute product.name.blank?
+        refute product.description.blank?
+        assert product.price > 0
       end
-    #{'  '}
-      def model_status_#{i}(model)
-        model&.active? ? "Active" : "Inactive"
-      end
-    #{'  '}
-      def format_description_#{i}(description)
-        truncate(description, length: 100)
-      end
-    end
+    TEST
+  }.join("\n")}
+
+  test "price validation for Product#{i}" do
+    product = Product#{i}.new(name: "Test", description: "Test", category: "Test")
+    
+    product.price = 0
+    product.valid?
+    
+    product.price = -10
+    product.valid?
+    
+    product.price = 99.99
+    assert product.price > 0
+    assert_kind_of BigDecimal, product.price
+  end
+
+  test "boolean validation for Product#{i}" do
+    product = Product#{i}.new(name: "Test", description: "Test", category: "Test")
+    
+    product.active = true
+    assert product.active == true
+    
+    product.active = false
+    assert product.active == false
+    
+    assert [true, false].include?(product.active)
+  end
   RUBY
-
-  File.write("app/helpers/helper#{i}_helper.rb", helper_content)
+  
+  # Insert the additional tests before the final 'end'
+  enhanced_content = existing_content.sub(/^end\s*$/, additional_tests + "\nend")
+  File.write(model_test_file, enhanced_content)
+  
+  puts "Enhanced Product#{i} test" if i % 20 == 0
 end
 
-# Generate jobs
-(1..NUM_JOBS).to_enum.with_index(1) do |_, i|
-  puts "Generating Job#{i}..." if i % 50 == 0
-
-  job_content = <<~RUBY
-    class Job#{i}Job < ApplicationJob
-      queue_as :default
-    #{'  '}
-      def perform(model_id, action = "process")
-        model = Model#{i % NUM_MODELS + 1}.find_by(id: model_id)
-        return unless model
-    #{'    '}
-        case action
-        when "process"
-          process_model(model)
-        when "notify"
-          notify_about_model(model)
-        when "cleanup"
-          cleanup_model(model)
-        end
-      end
-    #{'  '}
-      private
-    #{'  '}
-      def process_model(model)
-        # Processing logic here
-        Rails.logger.info "Processing model \#{model.id}"
-      end
-    #{'  '}
-      def notify_about_model(model)
-        # Notification logic here
-        Rails.logger.info "Notifying about model \#{model.id}"
-      end
-    #{'  '}
-      def cleanup_model(model)
-        # Cleanup logic here
-        Rails.logger.info "Cleaning up model \#{model.id}"
-      end
-    end
-  RUBY
-
-  File.write("app/jobs/job#{i}_job.rb", job_content)
-end
-
-# Generate mailers
-(1..NUM_MAILERS).to_enum.with_index(1) do |_, i|
-  puts "Generating Mailer#{i}..." if i % 50 == 0
-
-  mailer_content = <<~RUBY
-    class Mailer#{i}Mailer < ApplicationMailer
-      default from: "noreply#{i}@example.com"
-    #{'  '}
-      def welcome_email(model)
-        @model = model
-        @url = "https://example.com/models/\#{model.id}"
-        mail(to: model.email, subject: "Welcome to our service!")
-      end
-    #{'  '}
-      def notification_email(model, message)
-        @model = model
-        @message = message
-        mail(to: model.email, subject: "Notification from service")
-      end
-    #{'  '}
-      def reminder_email(model)
-        @model = model
-        mail(to: model.email, subject: "Reminder")
-      end
-    end
-  RUBY
-
-  File.write("app/mailers/mailer#{i}_mailer.rb", mailer_content)
-end
-
-puts "Generation complete!"
-puts "Generated:"
-puts "- #{NUM_MODELS} models with comprehensive validations and tests"
-puts "- #{NUM_CONTROLLERS} controllers with basic CRUD operations"
-puts "- #{NUM_HELPERS} helper modules"
+puts "\n=== Generation and enhancement complete! ==="
+puts "Generated and enhanced:"
+puts "- #{NUM_SCAFFOLDS} scaffolds with comprehensive CRUD tests"
+puts "- #{NUM_MODELS} models with #{TESTS_PER_MODEL}+ test methods each"
+puts "- #{NUM_CONTROLLERS} controllers with extensive integration tests"
 puts "- #{NUM_JOBS} background jobs"
 puts "- #{NUM_MAILERS} mailer classes"
-puts "- Estimated #{NUM_MODELS * TESTS_PER_MODEL * ASSERTIONS_PER_TEST} assertions"
+puts "- Estimated #{(NUM_MODELS * TESTS_PER_MODEL * ASSERTIONS_PER_TEST) + (NUM_SCAFFOLDS * 20 * 15) + (NUM_CONTROLLERS * 25 * 10)}+ assertions"
 puts ""
-puts "Run 'rails test' to execute performance tests"
+puts "Run 'rails test' to execute comprehensive performance tests"
