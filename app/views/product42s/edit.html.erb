@@ -1,0 +1,12 @@
+<% content_for :title, "Editing product42" %>
+
+<h1>Editing product42</h1>
+
+<%= render "form", product42: @product42 %>
+
+<br>
+
+<div>
+  <%= link_to "Show this product42", @product42 %> |
+  <%= link_to "Back to product42s", product42s_path %>
+</div>

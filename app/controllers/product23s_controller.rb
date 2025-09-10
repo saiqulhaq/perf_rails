@@ -1,0 +1,70 @@
+class Product23sController < ApplicationController
+  before_action :set_product23, only: %i[ show edit update destroy ]
+
+  # GET /product23s or /product23s.json
+  def index
+    @product23s = Product23.all
+  end
+
+  # GET /product23s/1 or /product23s/1.json
+  def show
+  end
+
+  # GET /product23s/new
+  def new
+    @product23 = Product23.new
+  end
+
+  # GET /product23s/1/edit
+  def edit
+  end
+
+  # POST /product23s or /product23s.json
+  def create
+    @product23 = Product23.new(product23_params)
+
+    respond_to do |format|
+      if @product23.save
+        format.html { redirect_to @product23, notice: "Product23 was successfully created." }
+        format.json { render :show, status: :created, location: @product23 }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @product23.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  # PATCH/PUT /product23s/1 or /product23s/1.json
+  def update
+    respond_to do |format|
+      if @product23.update(product23_params)
+        format.html { redirect_to @product23, notice: "Product23 was successfully updated.", status: :see_other }
+        format.json { render :show, status: :ok, location: @product23 }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+        format.json { render json: @product23.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  # DELETE /product23s/1 or /product23s/1.json
+  def destroy
+    @product23.destroy!
+
+    respond_to do |format|
+      format.html { redirect_to product23s_path, notice: "Product23 was successfully destroyed.", status: :see_other }
+      format.json { head :no_content }
+    end
+  end
+
+  private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_product23
+      @product23 = Product23.find(params.expect(:id))
+    end
+
+    # Only allow a list of trusted parameters through.
+    def product23_params
+      params.expect(product23: [ :name, :description, :price, :category, :active, :email, :age ])
+    end
+end

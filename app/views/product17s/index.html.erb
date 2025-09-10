@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Product17s" %>
+
+<h1>Product17s</h1>
+
+<div id="product17s">
+  <% @product17s.each do |product17| %>
+    <%= render product17 %>
+    <p>
+      <%= link_to "Show this product17", product17 %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New product17", new_product17_path %>

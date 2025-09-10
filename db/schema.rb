@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_09_10_030125) do
+ActiveRecord::Schema[8.1].define(version: 2025_09_10_191957) do
   create_table "model100s", force: :cascade do |t|
     t.text "content"
     t.datetime "created_at", null: false
@@ -2209,5 +2209,1205 @@ ActiveRecord::Schema[8.1].define(version: 2025_09_10_030125) do
     t.string "title"
     t.datetime "updated_at", null: false
     t.string "user_email"
+  end
+
+  create_table "product100s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product10s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product11s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product12s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product13s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product14s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product15s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product16s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product17s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product18s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product19s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product1s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product20s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product21s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product22s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product23s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product24s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product25s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product26s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product27s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product28s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product29s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product2s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product30s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product31s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product32s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product33s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product34s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product35s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product36s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product37s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product38s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product39s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product3s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product40s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product41s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product42s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product43s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product44s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product45s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product46s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product47s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product48s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product49s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product4s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product50s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product51s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product52s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product53s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product54s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product55s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product56s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product57s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product58s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product59s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product5s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product60s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product61s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product62s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product63s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product64s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product65s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product66s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product67s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product68s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product69s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product6s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product70s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product71s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product72s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product73s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product74s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product75s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product76s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product77s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product78s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product79s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product7s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product80s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product81s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product82s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product83s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product84s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product85s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product86s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product87s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product88s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product89s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product8s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product90s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product91s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product92s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product93s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product94s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product95s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product96s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product97s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product98s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product99s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "product9s", force: :cascade do |t|
+    t.boolean "active"
+    t.integer "age"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "email"
+    t.string "name"
+    t.decimal "price"
+    t.datetime "updated_at", null: false
   end
 end

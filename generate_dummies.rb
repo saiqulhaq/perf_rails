@@ -9,8 +9,8 @@ require 'erb'
 class String
   def underscore
     self.gsub(/::/, '/').
-    gsub(/([A-Z]+)([A-Z][a-z])/,'\1_\2').
-    gsub(/([a-z\d])([A-Z])/,'\1_\2').
+    gsub(/([A-Z]+)([A-Z][a-z])/, '\1_\2').
+    gsub(/([a-z\d])([A-Z])/, '\1_\2').
     tr("-", "_").
     downcase
   end
@@ -33,7 +33,7 @@ puts "This will take a few minutes..."
 puts "\n=== Generating #{NUM_SCAFFOLDS} scaffolds ==="
 (1..NUM_SCAFFOLDS).each do |i|
   puts "Generating Scaffold#{i}..." if i % 20 == 0
-  system("bin/rails generate scaffold Product#{i} name:string description:text price:decimal:8,2 category:string active:boolean email:string age:integer --force")
+  system("bin/rails generate scaffold Product#{i} name:string description:text price:decimal category:string active:boolean email:string age:integer --force")
 end
 
 # Step 2: Generate additional models
@@ -70,7 +70,7 @@ puts "\n=== Enhancing generated test files ==="
 def enhance_model_test(model_name, model_number)
   test_file = "test/models/#{model_name.underscore}_test.rb"
   return unless File.exist?(test_file)
-  
+
   enhanced_content = <<~RUBY
     require "test_helper"
 
@@ -117,7 +117,7 @@ def enhance_model_test(model_name, model_number)
       test "title validation for #{model_name}" do
         @#{model_name.underscore}.title = ""
         refute @#{model_name.underscore}.valid? if #{model_name}.validators_on(:title).any?
-        
+    #{'    '}
         @#{model_name.underscore}.title = "Valid Title"
         @#{model_name.underscore}.valid? # Reset errors
         assert_kind_of String, @#{model_name.underscore}.title
@@ -127,7 +127,7 @@ def enhance_model_test(model_name, model_number)
       test "content validation for #{model_name}" do
         @#{model_name.underscore}.content = ""
         @#{model_name.underscore}.valid? # This may or may not be valid depending on validations
-        
+    #{'    '}
         @#{model_name.underscore}.content = "Valid content"
         assert_kind_of String, @#{model_name.underscore}.content
         assert @#{model_name.underscore}.content.length > 0
@@ -163,13 +163,13 @@ def enhance_model_test(model_name, model_number)
       test "published_at validation for #{model_name}" do
         @#{model_name.underscore}.published_at = nil
         @#{model_name.underscore}.valid?
-        
+    #{'    '}
         @#{model_name.underscore}.published_at = Time.current
         assert_kind_of Time, @#{model_name.underscore}.published_at
-        
+    #{'    '}
         @#{model_name.underscore}.published_at = 1.day.ago
         assert @#{model_name.underscore}.published_at < Time.current
-        
+    #{'    '}
         @#{model_name.underscore}.published_at = 1.day.from_now
         assert @#{model_name.underscore}.published_at > Time.current
       end
@@ -179,7 +179,7 @@ def enhance_model_test(model_name, model_number)
           # Don't actually save to avoid database constraints
           @#{model_name.underscore}.valid?
         end
-        
+    #{'    '}
         assert_respond_to #{model_name}, :create
         assert_respond_to #{model_name}, :find
         assert_respond_to #{model_name}, :where
@@ -199,7 +199,7 @@ def enhance_model_test(model_name, model_number)
       end
     end
   RUBY
-  
+
   File.write(test_file, enhanced_content)
 end
 
@@ -207,7 +207,7 @@ end
 def enhance_controller_test(controller_name, controller_number)
   test_file = "test/controllers/#{controller_name.underscore}_test.rb"
   return unless File.exist?(test_file)
-  
+
   enhanced_content = <<~RUBY
     require "test_helper"
 
@@ -271,14 +271,14 @@ def enhance_controller_test(controller_name, controller_number)
       end
 
       test "routing for #{controller_name}" do
-        assert_routing({ method: 'get', path: '/#{controller_name.underscore}' }, 
+        assert_routing({ method: 'get', path: '/#{controller_name.underscore}' },#{' '}
                       { controller: '#{controller_name.underscore}', action: 'index' })
-        assert_routing({ method: 'get', path: '/#{controller_name.underscore}/show' }, 
+        assert_routing({ method: 'get', path: '/#{controller_name.underscore}/show' },#{' '}
                       { controller: '#{controller_name.underscore}', action: 'show' })
       end
     end
   RUBY
-  
+
   File.write(test_file, enhanced_content)
 end
 
@@ -289,7 +289,7 @@ puts "Enhancing model tests..."
   puts "Enhanced Model#{i} test" if i % 50 == 0
 end
 
-# Enhance controller tests  
+# Enhance controller tests
 puts "Enhancing controller tests..."
 (1..NUM_CONTROLLERS).each do |i|
   enhance_controller_test("Service#{i}Controller", i)
@@ -301,10 +301,10 @@ puts "Enhancing scaffold tests..."
 (1..NUM_SCAFFOLDS).each do |i|
   model_test_file = "test/models/product#{i}_test.rb"
   next unless File.exist?(model_test_file)
-  
+
   # Read existing content and append more tests
   existing_content = File.read(model_test_file)
-  
+
   additional_tests = <<~RUBY
 
   # Additional comprehensive tests for Product#{i}
@@ -320,7 +320,7 @@ puts "Enhancing scaffold tests..."
           email: "product#{i}test#{j}@example.com",
           age: 25
         )
-        
+  #{'      '}
         assert_kind_of Product#{i}, product
         assert_respond_to product, :name
         assert_respond_to product, :description
@@ -347,13 +347,13 @@ puts "Enhancing scaffold tests..."
 
   test "price validation for Product#{i}" do
     product = Product#{i}.new(name: "Test", description: "Test", category: "Test")
-    
+  #{'  '}
     product.price = 0
     product.valid?
-    
+  #{'  '}
     product.price = -10
     product.valid?
-    
+  #{'  '}
     product.price = 99.99
     assert product.price > 0
     assert_kind_of BigDecimal, product.price
@@ -361,21 +361,21 @@ puts "Enhancing scaffold tests..."
 
   test "boolean validation for Product#{i}" do
     product = Product#{i}.new(name: "Test", description: "Test", category: "Test")
-    
+  #{'  '}
     product.active = true
     assert product.active == true
-    
+  #{'  '}
     product.active = false
     assert product.active == false
-    
+  #{'  '}
     assert [true, false].include?(product.active)
   end
   RUBY
-  
+
   # Insert the additional tests before the final 'end'
   enhanced_content = existing_content.sub(/^end\s*$/, additional_tests + "\nend")
   File.write(model_test_file, enhanced_content)
-  
+
   puts "Enhanced Product#{i} test" if i % 20 == 0
 end
 

@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @product100 %>
+
+<div>
+  <%= link_to "Edit this product100", edit_product100_path(@product100) %> |
+  <%= link_to "Back to product100s", product100s_path %>
+
+  <%= button_to "Destroy this product100", @product100, method: :delete %>
+</div>
